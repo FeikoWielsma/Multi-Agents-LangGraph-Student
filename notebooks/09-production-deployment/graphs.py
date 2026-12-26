@@ -3,19 +3,17 @@
 import asyncio
 from typing_extensions import NotRequired
 
-from course_runtime import data, data_folder, llm
+from course_runtime import data, llm
 
 import json
-import re
 import sqlite3
 from pathlib import Path
 
 from langchain.agents import create_agent
-from langchain.messages import AIMessage, HumanMessage, ToolMessage
 from langchain.tools import tool
 
 DB = Path(data("demo-world/service.db")).resolve()
-MANUALS = Path(data_folder("demo-world/manuals"))
+SYSTEM = "Support Veenhaven Bus mechanics. Use the tools for facts. Preserve stock and depot names. Be brief."
 
 
 @tool
@@ -26,33 +24,6 @@ def part_stock(part_no: str) -> str:
                           (part_no.upper(),)).fetchall()
     return json.dumps(rows)
 
-
-@tool
-def fault_guidance(error_code: str) -> str:
-    """Read the meaning, first action and replacement condition for a bus error code."""
-    return "\n".join(f"[{p.name}] {line}" for p in sorted(MANUALS.glob("*.md"))
-                     for line in p.read_text(encoding="utf-8").splitlines()
-                     if line.startswith("| " + error_code.upper() + " |")) or "No matching code."
-
-
-QUESTION = "How many CE-CF-02 cooling fans are in stock and at which depot?"
-SYSTEM = "Support Veenhaven Bus mechanics. Use the tools for facts. Preserve stock and depot names. Be brief."
-LIMIT = {"recursion_limit": 20}
-
-
-def ask(text):
-    return {"messages": [{"role": "user", "content": text}]}
-
-
-def show(result):
-    for message in result["messages"]:
-        if isinstance(message, dict):
-            kind, content = message["type"], message.get("content", "")
-            calls = message.get("tool_calls", [])
-        else:
-            kind, content, calls = message.type, message.content, getattr(message, "tool_calls", [])
-        if kind in ("ai", "tool"):
-            print(kind, ":", str(content)[:700], calls or "")
 
 from deepagents import AsyncSubAgent, create_deep_agent
 from langgraph.graph import END, START, MessagesState, StateGraph

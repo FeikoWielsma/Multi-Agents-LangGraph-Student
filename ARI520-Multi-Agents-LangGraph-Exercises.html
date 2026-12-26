@@ -130,7 +130,7 @@ table tr {
 table tr:nth-child(2n) {
 	background-color: whitesmoke;
 }
-/*# sourceURL=/root/.cache/courseware/toolchain/636a27c44c90/build/node_modules/md-to-pdf/markdown.css*/</style><style>pre code.hljs {
+/*# sourceURL=/root/.cache/courseware/toolchain/b88efa5948c3/build/node_modules/md-to-pdf/markdown.css*/</style><style>pre code.hljs {
   display: block;
   overflow-x: auto;
   padding: 1em
@@ -247,7 +247,7 @@ code.hljs {
 .hljs-tag {
   /* purposely ignored */
   
-}/*# sourceURL=/root/.cache/courseware/toolchain/636a27c44c90/build/node_modules/highlight.js/styles/github.css*/</style></head>
+}/*# sourceURL=/root/.cache/courseware/toolchain/b88efa5948c3/build/node_modules/highlight.js/styles/github.css*/</style></head>
 	<body class="">
 		<style>
 
@@ -1413,7 +1413,7 @@ details.solution-page pre {
 <h3 id="step-2--scoped-agents">Step 2 : Scoped agents</h3>
 <p>A model can call only the tools in its agent's list, so the list is the first access control. The cell builds <code>buyer</code> and <code>seller</code> with <code>create_agent</code> and <code>context_schema=Principal</code>, and defines <code>propose</code>, which runs one fresh agent for one quote. Each fresh proposal receives its own principal and the public order. Agent transcripts stay in <code>propose</code> ; only the selected price returns to the negotiation.</p>
 <p>Fill the two <code>tools=[____]</code> blanks, so that each agent has only the tool that reads its own policy. <code>propose</code> passes the principal as <code>context=principal</code>, and <code>ToolRuntime</code> gives it to the tool, so the identity never appears in the model's arguments.</p>
-<p>This cell makes no model call. When it worked, it prints PASS on <code>private fields absent from public order</code>. The tool lists are tested in Step 4 : with swapped tools, <code>read only its own tool</code> reports FAIL or <code>read_policy</code> raises <code>PermissionError</code>.</p>
+<p>This cell makes no model call and prints nothing. The tool lists are tested in Step 4 : with swapped tools, <code>read only its own tool</code> reports FAIL or <code>read_policy</code> raises <code>PermissionError</code>.</p>
 <p>What does the tool schema of <code>buyer_policy</code>, printed in step 1, contain, and can the model name a role through it?</p>
 <hr>
 <h3 id="step-3--settlement">Step 3 : Settlement</h3>
@@ -1578,7 +1578,7 @@ details.solution-page pre {
 <h3 id="step-5--three-runs">Step 5 : Three runs</h3>
 <p>One run is one sample of a non-deterministic system (slide <em>pass@k and pass^k</em>). pass@3 counts a case when at least one of its three runs passes ; pass^3 counts it only when all three pass (Anthropic, "Demystifying evals for AI agents", January 2026). The cell builds <code>runs</code>, a dict from case id to a list of True and False values. The first value comes from Step 2, and the loop runs the desk twice more on the six cases.</p>
 <p>Replace the <code># ____</code> comment with two lines that set <code>pass_at_k</code> and <code>pass_hat_k</code>. Each is a whole number of cases, counted from the lists in <code>runs</code>. Write both lines before you run the cell, because this cell makes the most model calls of the exercise and a mistake repeats them.</p>
-<p>The cell prints one line per case, then the two counts, and the check prints the number of passes per case. pass^3 can never be above pass@3, and the check tests that. Equal counts are a valid result : no case changed between the runs of this sample. A <code>NameError</code> on <code>pass_at_k</code> means a line is missing.</p>
+<p>The cell prints one line per case, then the two counts, and the check prints the number of passes per case. The check counts the cases in <code>runs</code> again and compares both numbers. pass^3 can never be above pass@3. Equal counts are a valid result : no case changed between the runs of this sample. A <code>NameError</code> on <code>pass_at_k</code> means a line is missing.</p>
 <p>Which cases pass in some runs and fail in others, and how far apart are pass@3 and pass^3?</p>
 <h3 id="if-time-permits-11">If time permits</h3>
 <ul>
@@ -1608,7 +1608,7 @@ details.solution-page pre {
 <p>Which lifecycle tool names does <code>used</code> contain after the list request?</p>
 <h3 id="step-4--collect-the-result">Step 4 : Collect the result</h3>
 <p>The last lifecycle step collects the result with a fresh check after the child run has ended (slide <em>Async Task Lifecycle</em>). <code>task</code> is this task's entry in <code>async_tasks</code>, and <code>client.runs.join(task_id, task["run_id"])</code> waits for the child run. That call works because the task id is the worker's thread id. The cell stays quiet while the worker finishes its wait and its diagnosis, and that wait is expected. <code>supervise</code> then checks again, <code>status</code> is the final status, and <code>text</code> is the answer in lower case.</p>
-<p>Replace the <code>____</code> on the last line with assertions on <code>status</code> and on <code>text</code>. <code>status</code> must be the finished status that the demo asserts, and <code>text</code> must contain the stock count, the depot and the part name for CT-FN-02. Write those words in lower case. The <code>answer text</code> line prints before the blank raises, so you can read the values there and run the cell again ; the second run does not wait for the worker.</p>
+<p>Replace the <code>____</code> on the last line with assertions on <code>status</code> and on <code>text</code>. <code>status</code> must be the finished status that the demo asserts, and <code>text</code> must contain the stock count, the depot and the part name for CT-FN-02. Write those words in lower case. Test the count as a whole number with <code>re.search</code> and <code>\b</code>, because a task id also contains digits. The <code>answer text</code> line prints before the blank raises, so you can read the values there and run the cell again ; the second run does not wait for the worker.</p>
 <p>Run the final cell to stop every process in <code>servers</code>, and look for <code>servers stopped : True</code>. Run it also when an assertion failed, because it stops the servers before it checks anything. A failed assertion on <code>text</code> usually means the supervisor reworded the answer or dropped a fact ; read <code>answer text</code> and run the cell again.</p>
 <p>What first action and CT-FN-02 stock does the collected answer report?</p>
 <h3 id="if-time-permits-12">If time permits</h3>

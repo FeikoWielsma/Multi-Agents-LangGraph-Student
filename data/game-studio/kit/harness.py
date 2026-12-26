@@ -342,7 +342,7 @@ def run_tests(html, twist=None, bot=True):
                     test(game)
                 except AssertionError as exc:
                     report["failures"].append({"test": name, "rule": rule, "message": str(exc)})
-                except (QuickJSError, ValueError, KeyError, TypeError) as exc:
+                except (QuickJSError, ValueError, LookupError, TypeError) as exc:
                     report["failures"].append({"test": name, "rule": rule, "message": game.crash(exc)})
             if bot:
                 try:
@@ -352,7 +352,7 @@ def run_tests(html, twist=None, bot=True):
                     if mean < BOT_MIN_MEAN_EATEN:
                         report["failures"].append({"test": "bot-score", "rule": "the bot can play the game",
                                                    "message": f"the bot ate {mean:.1f} stars on average over {BOT_GAMES} games, at least {BOT_MIN_MEAN_EATEN} expected. Games : {games}"})
-                except QuickJSError as exc:
+                except (QuickJSError, ValueError, LookupError, TypeError) as exc:
                     report["failures"].append({"test": "bot-plays", "rule": "the bot can play the game", "message": game.crash(exc)})
     except QuickJSError as exc:
         report["failures"].append({"test": "runtime", "rule": "the game runs", "message": f"{type(exc).__name__}: {exc}"})
